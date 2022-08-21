@@ -28,8 +28,11 @@ GitLab source: [Limitations on project and group names](https://docs.gitlab.com/
 - Project or group names can only contain letters, digits, emojis, “_”, “.”, “+”, dashes, or spaces.
 - Paths can only contain letters, digits, “_”, “-“, and “.”
 
-Note (source?): Name can contain only letters, digits, emojis, _, ., -, <space>. It must start with letter, digit, emoji or _ 
+Note (source?):
 
+1. Name can contain only letters, digits, emojis, _, ., -, <space>. It must start with letter, digit, emoji or _ 
+2. More restrictions on name coming '[Do not allow special characters in new project names due container registry]
+](https://gitlab.com/gitlab-org/gitlab/-/issues/349047)'
 ## Alternatives for include/exclude
 
 GitLabForm should handle at least:
@@ -120,6 +123,13 @@ GitLabForm needs to handle inheritance:
 - do not inherit: do-not-inherit
 
 ### Syntax for inheritance using custom implicit resolver
+
+It's a little clumpsy but I really like the fact that it doesn't have an impact on normal use-case.
+It does mean that we would have to register functions for do_not_inherit, force-inherit etc.
+I'm not good enough at Python (at least not to solve it instantly):
+* https://stackoverflow.com/questions/67041211/how-do-i-avoid-global-state-when-using-custom-constructors-in-ruamel-yaml
+* https://pyyaml.docsforge.com/master/api/yaml/add_multi_constructor/
+
 
 See explanation using (verbatim) tags: [here](https://github.com/yaml/pyyaml/issues/457#issuecomment-1030672352)
  
