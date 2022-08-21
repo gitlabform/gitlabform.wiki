@@ -77,6 +77,34 @@ namespaces:
       includes: [ "id: 239", "id: 99", “name: name1", "name: name2", “regexp: <PCRE2>” ]
 ```
 
+### Extend to project api filters
+
+Ability to retrieve projects using various filter option instead of being restricted to just topic (see [h  ere](https://docs.gitlab.com/ee/api/projects.html#list-all-projects)):
+
+- archived
+- id_after
+- id_before
+- imported
+- last_activity_after
+- last_activity_before
+- membership
+- min_access_level
+- owned
+- starred
+- topic
+- topic_id
+- visibility
+- with_issues_enabled
+- with_merge_requests_enabled
+- with_programming_language
+
+That is,
+
+- id: projectId
+- name: projectName
+- regexp: <PCRCE2>                  # should regexp match on id, name or both
+- archived|owned|starred|topic etc (should not be harded but used "raw mode")
+
 ## Syntax for inheritance (normal and forced), do not inherit etc
 
 GitLabForm needs to handle inheritance:
