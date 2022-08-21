@@ -1,5 +1,7 @@
 This purpose of this page is to have a place to document to draft of the Configuration Syntax v4 (for next major version GitLabForm). The placeholder issue is [#331](https://github.com/gitlabform/gitlabform/issues/331).
 
+
+# Current Draft Configuration Syntax v4
 ```
 namespaces:
   groups:
@@ -7,7 +9,6 @@ namespaces:
       # syntax for include/exclude here (see alternatives below)
             
   projects:
-
     “description/name for some project rules”:
       # syntax for include/exclude here (see alternatives below)
 
@@ -15,21 +16,31 @@ namespaces:
         !do_not_inherit enforce: true
 
   personal_projects: # can this be handled under regular projects?
- 
-  
-**Alternatives for include/exclude**
+ ```
+## Limitations
 
-Would this work?
-* include id: 3123211 #only numbers (can a group/project name contain only numbers? I think so.)
-* include name: "some_project"
-* include regexp: "regexp: projects/.*" or "/projects.*/" (what should identify a regexp from an id or path)
+### Limitations on project and group names
 
-Note: # Name can contain only letters, digits, emojis, _, ., -, <space>. It must start with letter, digit, emoji or _
-# check that it is valid? ^[a-zA-Z0-9_<emoji>][a-zA-Z0-9_.-<emoji> ]*
+GitLab source: [Limitations on project and group names](https://docs.gitlab.com/ee/user/reserved_names.html#limitations-on-project-and-group-names)
 
-If I understand this correctly we can use the **implicit resolver **for where we would create three different Python objects for id, name and regexp, so that is transparent for the user:
+- Special characters are not permitted at the start or end of project or group names. They are permitted in any other location of the name.
+- Project or group names cannot end in .git or .atom.
+- Project or group names can only contain letters, digits, emojis, “_”, “.”, “+”, dashes, or spaces.
+- Paths can only contain letters, digits, “_”, “-“, and “.”
 
-**Explicit includes/excludes**
+Note (source?): Name can contain only letters, digits, emojis, _, ., -, <space>. It must start with letter, digit, emoji or _ 
+
+## Alternatives for include/exclude
+
+GitLabForm should handle at least:
+* group/project ids: 3123211 
+* group/project name: "some_project"
+* regexp (id, name, both): "<PCRE2>"
+
+If I understand this correctly we can Ruamel YAMLs **implicit resolver**for where we would create three different Python objects for id, name and regexp, so that is transparent for the user:
+
+**Explicit includes/excludes:**
+
 - id: projectId
 - name: projectName
 - regexp: <PCRCE2>                  # should regexp match on id, name or both
@@ -38,32 +49,44 @@ If I understand this correctly we can use the **implicit resolver **for where we
 - regexp-name: <PCRE2>              # regexp match on name
 - regexp: <PCRE2>"                  # regexp match on id and name
 
+**Implicit includes/excludes:**
+
+It make be unclear to the user and hence better to be explicit. 
+
 - include: projectId                # implicit regexp: \d+
-- include: projectName              # implicit, if not a number (=id) then assume project name (or can we differ from regexp?)
+- include: projectName              # implicit, if not a number (=id) then assume project name (can we differ from regexp?)
 
+### Alternative #1 separate keys for ids/names/regexps in lists
 
-
-### alternative #2 for group/project names/ids/regexps and matching with LISTS
-
+```
 namespaces:
     “description/name for some rules”:
       include:
         ids: [ 213, 99 ]
         names: [ "name1", "name2" ]
-        regexp: [ "someregexp" ]
+        regexp: [ "PCRE2" ]
+```
 
-### alternative #3 combo of #1 and #2 but with combined includes list:
+### Alternative #2 - combined includes list
 
+```
 namespaces:
     “description/name for some rules”:
       includes: [ "id: 239", "id: 99", “name: name1", "name: name2", “regexp: <PCRE2>” ]
+```
 
-### alternative #4 combo #1 and #2 but with individual includes list:
+## Syntax for inheritance force, ignore etc
 
-namespaces:
-    “description/name for some rules”:
-      includes-ids: [ 213, 99]
-      includes-names: [ “name1", "name2" ]
-      includes-regexp: [ “<PCRE2>” ]    # possibly [ “<PCRE2>/”, “<PCRE2>” ]
+GitLabForm needs to handle:
 
+- inheritance
+- forced inheritance
+- opt out of non-forced inheritance
+- 
+### Using custom implicit resolver
+
+See explanation using (verbatim) tags: [here](https://github.com/yaml/pyyaml/issues/457#issuecomment-1030672352)
+ 
+```
+ someKey: !do_not_inherit [ !tag taggedValue ]
 ```
