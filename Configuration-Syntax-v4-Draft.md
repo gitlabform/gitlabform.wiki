@@ -53,13 +53,13 @@ If I understand this correctly we can Ruamel YAMLs **implicit resolver**for wher
 
 **Implicit includes/excludes:**
 
-It make be unclear to the user and hence better to be explicit. 
+It maybe be unclear to the user and hence better to be explicit. 
 
 - include: projectId                # implicit regexp: \d+
 - include: projectName              # implicit, if not a number (=id) then assume project name (can we differ from regexp?)
 
 ### Alternative #1 separate keys for ids/names/regexps in lists
-
+    
 ```
 namespaces:
     “description/name for some rules”:
@@ -77,14 +77,14 @@ namespaces:
       includes: [ "id: 239", "id: 99", “name: name1", "name: name2", “regexp: <PCRE2>” ]
 ```
 
-## Syntax for inheritance force, ignore etc
+## Syntax for inheritance (normal and forced), do not inherit etc
 
-GitLabForm needs to handle:
+GitLabForm needs to handle inheritance:
 
-- inheritance
-- forced inheritance
-- opt out of non-forced inheritance
-- 
+- normal inheritance: inherit
+- forced inheritance: do-not-allow-inherit-overwrite
+- do not inherit: do-not-inherit
+
 ### Using custom implicit resolver
 
 See explanation using (verbatim) tags: [here](https://github.com/yaml/pyyaml/issues/457#issuecomment-1030672352)
