@@ -105,7 +105,13 @@ That is,
 - regexp: <PCRCE2>                  # should regexp match on id, name or both
 - archived|owned|starred|topic etc (should not be harded but used "raw mode")
 
-## Syntax for inheritance (normal and forced), do not inherit etc
+## Inheritance:
+
+Shall be available for every configuration option, i.e.:
+
+- a group/project
+- "api groups": project_settings, secret_variables, deploy_keys, members etc)
+- individual settings: default_branch, commit_message_regex etc
 
 GitLabForm needs to handle inheritance:
 
@@ -113,7 +119,7 @@ GitLabForm needs to handle inheritance:
 - forced inheritance: do-not-allow-inherit-overwrite
 - do not inherit: do-not-inherit
 
-### Using custom implicit resolver
+### Syntax for inheritance using custom implicit resolver
 
 See explanation using (verbatim) tags: [here](https://github.com/yaml/pyyaml/issues/457#issuecomment-1030672352)
  
