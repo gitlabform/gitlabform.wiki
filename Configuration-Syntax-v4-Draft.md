@@ -44,7 +44,9 @@ If I understand this correctly we can Ruamel YAMLs **implicit resolver**for wher
 - id: projectId
 - name: projectName
 - regexp: <PCRCE2>                  # should regexp match on id, name or both
-# possibly
+
+**or**
+
 - regexp-id: <PCRE2>                # regexp match on id
 - regexp-name: <PCRE2>              # regexp match on name
 - regexp: <PCRE2>"                  # regexp match on id and name
