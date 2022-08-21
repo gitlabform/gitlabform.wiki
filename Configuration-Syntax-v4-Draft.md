@@ -15,7 +15,7 @@ namespaces:
         !do_not_inherit enforce: true
 
   personal_projects: # can this be handled under regular projects?
-``` 
+ 
   
 **Alternatives for include/exclude**
 
@@ -67,4 +67,3 @@ namespaces:
       includes-regexp: [ “<PCRE2>” ]    # possibly [ “<PCRE2>/”, “<PCRE2>” ]
 
 ```
-
