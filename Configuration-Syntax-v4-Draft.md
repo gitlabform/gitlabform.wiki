@@ -128,7 +128,7 @@ It does mean that we would have to register functions for do_not_inherit, force-
 I'm not good enough at Python (at least not to solve it instantly):
 * https://stackoverflow.com/questions/67041211/how-do-i-avoid-global-state-when-using-custom-constructors-in-ruamel-yaml
 * https://pyyaml.docsforge.com/master/api/yaml/add_multi_constructor/
-* [A Powerful Python Trick: Custom YAML tags & PyYAML(https://matthewpburruss.com/post/yaml/)
+* [A Powerful Python Trick: Custom YAML tags & PyYAML](https://matthewpburruss.com/post/yaml/)
 
 
 See explanation using (verbatim) tags: [here](https://github.com/yaml/pyyaml/issues/457#issuecomment-1030672352)
