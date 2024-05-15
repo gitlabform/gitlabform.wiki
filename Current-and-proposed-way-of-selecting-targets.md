@@ -41,10 +41,10 @@ When you run GitLabForm with the `target` argument set to:
 Let's introduce a change in how the `target` is interpreted here:
 
 * `ALL_DEFINED` and `ALL` - no changes,
-* `rootgroup/subgroup` - no changes,
+* `rootgroup/subgroup` - apply *only* to this subgroup,
 * `rootgroup` - apply *only* to this group,
-* `rootgroup/*` - apply to `rootgroup` and its projects, but NOT the subgroups,
-* `rootgroup/**` - both projects and the subgroups ARE included in the effective entities list.
+* `rootgroup/*` - apply to `rootgroup` and its projects, but NOT the subgroups (and their projects),
+* `rootgroup/**` - apply to `rootgroup` and all of its descendants.
 
 # Details
 
