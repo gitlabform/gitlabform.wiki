@@ -50,7 +50,7 @@ Let's introduce a change in how the `target` is interpreted here:
 
 In other words, when the context is referring to potentially both groups and projects (f.e. when running gitlabform OR in the `projects_and_groups` section): 
 
-  * `*` - refers to all the groups and projects (when running GitLabForm this would be equal to `ALL`?)
+  * `*` - refers to all the groups and projects (when running GitLabForm this would NOT be allowed - using it would print help that would suggest using either `ALL` or `ALL_DEFINED`)
 
   * `<A>`, when A
     * ...is a project - refers only to this project,
@@ -80,12 +80,16 @@ projects_and_groups:
 ```
 What should be the effective config for the group badges for the group `foo/bar` in this case?
 
+**Proposed solution**: fail when your config contains it.
+
 ## Relationship of the `*` syntax and the `ALL`/`ALL_DEFINED`
 
 These 2 types of syntax seem to be orthogonal... Maybe when running GitLabForm we should allow both, but treat them as:
 
 * `*`-syntax - point to which entities should the change be applied to,
 * ALL/ALL_DEFINED - whether only the explicitly defined in the config entities should be taken into account, or all that are under the explicitly defined too?
+
+**Proposed solution**: let's not get into this, it's overcomplicating things without a real-world use case.
 
 # Examples with the new syntax for the issues mentioned above
 
