@@ -91,6 +91,16 @@ These 2 types of syntax seem to be orthogonal... Maybe when running GitLabForm w
 
 **Proposed solution**: let's not get into this, it's overcomplicating things without a real-world use case.
 
+## The same syntax to point to subgroup and project
+
+With a config like:
+```yaml
+projects_and_groups:
+  'foo/bar':
+    # some config...
+```
+...it's unclear if `foo/bar` is a subgroup or a project. It's not technically an issue as there can be only one entity under such path in a GitLab instance, but it may make the config harder to comprehend...
+
 # Examples with the new syntax for the issues mentioned above
 
 ## Solution for #613
