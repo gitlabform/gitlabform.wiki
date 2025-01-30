@@ -129,10 +129,11 @@ I'm not good enough at Python (at least not to solve it instantly):
 * https://stackoverflow.com/questions/67041211/how-do-i-avoid-global-state-when-using-custom-constructors-in-ruamel-yaml
 * https://pyyaml.docsforge.com/master/api/yaml/add_multi_constructor/
 * [A Powerful Python Trick: Custom YAML tags & PyYAML](https://matthewpburruss.com/post/yaml/)
-
+* https://stackoverflow.com/questions/73749807/implicit-resolvers-and-robust-representers-for-human-friendly-tuple-and-np-array
 
 See explanation using (verbatim) tags: [here](https://github.com/yaml/pyyaml/issues/457#issuecomment-1030672352)
- 
+* https://yaml.org/type/
+
 ```
  someKey: !do_not_inherit [ !tag taggedValue ]
 ```
